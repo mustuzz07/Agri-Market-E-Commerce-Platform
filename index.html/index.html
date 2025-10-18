@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agri-Market - Admin & E-Commerce Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="auth-page" class="page active">
+        <div class="min-h-screen flex items-center justify-center auth-bg p-4">
+            <div class="w-full max-w-md rounded-2xl shadow-2xl overflow-hidden form-container">
+                <div class="p-8">
+                    <div class="text-center mb-6">
+                         <h1 class="text-3xl font-bold text-green-700"><i class="fas fa-leaf mr-2"></i>Agri-Market</h1>
+                         <p class="text-gray-600 mt-2">Admin & Agent Portal</p>
+                    </div>
+
+                    <div class="flex border-b border-gray-300 mb-6">
+                        <div id="login-tab" class="tab active flex-1 text-center font-semibold p-3 border-b-2">Login</div>
+                        <div id="register-tab" class="tab flex-1 text-center font-semibold p-3 border-b-2">Register</div>
+                    </div>
+
+                    <form id="login-form">
+                        <div class="mb-4">
+                            <label for="login-email" class="block text-gray-700 text-sm font-bold mb-2">Email</label>
+                            <input type="email" id="login-email" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500" required>
+                        </div>
+                        <div class="mb-6">
+                            <label for="login-password" class="block text-gray-700 text-sm font-bold mb-2">Password</label>
+                            <input type="password" id="login-password" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500" required>
+                        </div>
+                        <p id="login-error" class="text-red-500 text-sm text-center mb-4"></p>
+                        <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-lg transition duration-300">Login</button>
+                    </form>
+
+                    <form id="register-form" class="hidden">
+                        <div class="mb-4">
+                            <label for="register-name" class="block text-gray-700 text-sm font-bold mb-2">Full Name</label>
+                            <input type="text" id="register-name" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500" required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="register-email" class="block text-gray-700 text-sm font-bold mb-2">Email</label>
+                            <input type="email" id="register-email" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500" required>
+                        </div>
+                        <div class="mb-6">
+                            <label for="register-password" class="block text-gray-700 text-sm font-bold mb-2">Password</label>
+                            <input type="password" id="register-password" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500" required>
+                        </div>
+                         <p id="register-error" class="text-red-500 text-sm text-center mb-4"></p>
+                        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg transition duration-300">Register</button>
+                    </form>
+                    
+                    <div class="text-center mt-6">
+                        <a href="#" id="guest-link" class="text-green-600 hover:underline">Continue to Shop as Guest &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="store-page" class="page">
+        <header class="bg-white shadow-md sticky top-0 z-40">
+            <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+                <a href="#" class="text-2xl font-bold text-green-700"><i class="fas fa-leaf mr-2"></i>Agri-Market</a>
+                <div class="hidden md:flex space-x-6 items-center">
+                    <a href="#home" class="text-gray-600 hover:text-green-700">Home</a>
+                    <a href="#products" class="text-gray-600 hover:text-green-700">Products</a>
+                </div>
+                <div>
+                    <button id="cart-button" class="relative text-gray-600 hover:text-green-700 focus:outline-none mr-4">
+                        <i class="fas fa-shopping-cart text-2xl"></i>
+                        <span id="cart-count" class="absolute -top-2 -right-3 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                    </button>
+                    <a href="#" id="admin-login-link" class="text-sm text-gray-600 hover:text-green-700">Admin Login</a>
+                </div>
+            </nav>
+        </header>
+
+        <section id="home" class="hero-bg text-white">
+            <div class="container mx-auto px-6 py-32 text-center">
+                <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-4">Connecting Farms to Your Table</h1>
+                <p class="text-lg md:text-xl mb-8">Fresh, organic produce delivered directly from local farmers.</p>
+                <a href="#products" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-full text-lg transition duration-300">Shop Now</a>
+            </div>
+        </section>
+
+        <section id="products" class="py-20">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">Our Fresh Products</h2>
+                <div id="product-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"></div>
+            </div>
+        </section>
+
+        <footer class="bg-gray-800 text-white py-8">
+            <div class="container mx-auto px-6 text-center">
+                <p>&copy; 2025 Agri-Market. All Rights Reserved.</p>
+            </div>
+        </footer>
+    </div>
+    
+    <div id="admin-page" class="page">
+        <div class="flex h-screen bg-gray-100">
+            <aside class="w-64 bg-gray-800 text-white flex flex-col">
+                <div class="p-6 text-2xl font-bold border-b border-gray-700"><i class="fas fa-leaf mr-2"></i>Admin Panel</div>
+                <nav class="flex-1 p-4 space-y-2">
+                    <a href="#" class="admin-nav-link active w-full flex items-center p-3 rounded-lg hover:bg-gray-700" data-target="dashboard-view"><i class="fas fa-tachometer-alt w-6 mr-3"></i>Dashboard</a>
+                    <a href="#" class="admin-nav-link w-full flex items-center p-3 rounded-lg hover:bg-gray-700" data-target="products-view"><i class="fas fa-box w-6 mr-3"></i>Products</a>
+                    <a href="#" class="admin-nav-link w-full flex items-center p-3 rounded-lg hover:bg-gray-700" data-target="orders-view"><i class="fas fa-receipt w-6 mr-3"></i>Orders</a>
+                </nav>
+                <div class="p-4 border-t border-gray-700">
+                    <button id="logout-button" class="w-full flex items-center p-3 rounded-lg bg-red-600 hover:bg-red-700"><i class="fas fa-sign-out-alt w-6 mr-3"></i>Logout</button>
+                </div>
+            </aside>
+
+            <main class="flex-1 p-8 overflow-y-auto">
+                <h1 class="text-3xl font-bold text-gray-800 mb-6" id="admin-view-title">Dashboard</h1>
+                
+                <div class="admin-view active" id="dashboard-view">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-white p-6 rounded-lg shadow-md flex items-center">
+                            <i class="fas fa-dollar-sign text-4xl text-green-500 mr-4"></i>
+                            <div>
+                                <p class="text-gray-500">Total Revenue</p>
+                                <p class="text-2xl font-bold" id="stats-revenue">₹0.00</p>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md flex items-center">
+                            <i class="fas fa-shopping-cart text-4xl text-blue-500 mr-4"></i>
+                            <div>
+                                <p class="text-gray-500">Total Orders</p>
+                                <p class="text-2xl font-bold" id="stats-orders">0</p>
+                            </div>
+                        </div>
+                         <div class="bg-white p-6 rounded-lg shadow-md flex items-center">
+                            <i class="fas fa-users text-4xl text-yellow-500 mr-4"></i>
+                            <div>
+                                <p class="text-gray-500">Registered Agents</p>
+                                <p class="text-2xl font-bold" id="stats-agents">0</p>
+                            </div>
+                        </div>
+                         <div class="bg-white p-6 rounded-lg shadow-md flex items-center">
+                            <i class="fas fa-boxes text-4xl text-purple-500 mr-4"></i>
+                            <div>
+                                <p class="text-gray-500">Product Types</p>
+                                <p class="text-2xl font-bold" id="stats-products">0</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-8 bg-white p-6 rounded-lg shadow-md">
+                        <h2 class="text-xl font-bold mb-4">Recent Orders</h2>
+                        <div id="recent-orders-list" class="space-y-4">
+                            <p class="text-gray-500">No recent orders.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-view hidden" id="products-view">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h2 class="text-xl font-bold mb-4">Manage Products</h2>
+                        <table class="w-full text-left">
+                            <thead>
+                                <tr class="border-b">
+                                    <th class="p-3">Product Name</th>
+                                    <th class="p-3">Price</th>
+                                    <th class="p-3">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-product-list"></tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="admin-view hidden" id="orders-view">
+                     <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h2 class="text-xl font-bold mb-4">All Orders</h2>
+                        <div id="all-orders-list" class="space-y-2">
+                             <p class="text-gray-500">No orders found.</p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+
+    <div id="cart-modal" class="fixed inset-0 z-50 hidden">
+        <div class="modal-backdrop absolute inset-0"></div>
+        <div class="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-xl flex flex-col">
+            <div class="flex justify-between items-center p-4 border-b">
+                <h3 class="text-xl font-bold">Your Cart</h3>
+                <button id="close-cart-button" class="text-gray-500 hover:text-gray-800 text-2xl">&times;</button>
+            </div>
+            <div id="cart-items" class="flex-grow p-4 overflow-y-auto"></div>
+            <div class="p-4 border-t">
+                <div class="flex justify-between items-center font-bold text-lg mb-4">
+                    <span>Total</span>
+                    <span id="cart-total">₹0.00</span>
+                </div>
+                <button id="checkout-button" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-lg disabled:bg-gray-400">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="success-message" class="fixed top-5 right-5 bg-green-500 text-white py-3 px-6 rounded-lg shadow-xl opacity-0 -translate-y-20 transition-all duration-500 z-50"></div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

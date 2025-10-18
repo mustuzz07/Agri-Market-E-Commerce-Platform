@@ -1,0 +1,64 @@
+* Base styles for the entire page */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f8fafc;
+}
+
+/* Background image for the hero section of the store */
+.hero-bg {
+    background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://placehold.co/1600x900/228B22/FFFFFF?text=Fresh+Produce');
+    background-size: cover;
+    background-position: center;
+}
+
+/* Semi-transparent backdrop for modals */
+.modal-backdrop { 
+    background-color: rgba(0, 0, 0, 0.5); 
+}
+
+/* General page visibility rules: hide all pages by default */
+.page { 
+    display: none; 
+}
+/* Show the currently active page */
+.page.active { 
+    display: block; 
+}
+
+/* Background for the authentication (login/register) page */
+.auth-bg { 
+    background-image: url('https://placehold.co/1200x800/e2f2e1/34495e?text=Welcome+to+Agri-Market'); 
+    background-size: cover; 
+    background-position: center; 
+}
+
+/* Frosted glass effect for the login/register form container */
+.form-container { 
+    backdrop-filter: blur(10px); 
+    background-color: rgba(255, 255, 255, 0.8); 
+}
+
+/* Style for the login/register tabs */
+.tab { 
+    cursor: pointer; 
+}
+/* Style for the currently active tab */
+.tab.active { 
+    border-color: #16a34a; /* green-600 */
+    color: #16a34a; 
+}
+
+/* General visibility for admin panel views: hide all by default */
+.admin-view {
+    display: none;
+}
+/* Show the currently active admin panel view */
+.admin-view.active {
+    display: block;
+}
+
+/* Style for the active link in the admin sidebar navigation */
+.admin-nav-link.active {
+    background-color: #374151; /* gray-700 */
+}
+```eof
